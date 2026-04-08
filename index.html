@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UMT Scholarship & CGPA Protector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /*Small extras beyond Tailwind for a sleek dark UI */
+      :root {
+        color-scheme: dark;
+      }
+      .card {
+        background: rgba(31, 41, 55, 0.7); /* gray-800 w/ transparency */
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(10px);
+      }
+      .soft-ring:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35); /* indigo ring */
+        border-color: rgba(99, 102, 241, 0.6);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gradient-to-b from-zinc-950 via-zinc-950 to-zinc-900 text-zinc-100">
+    <main class="mx-auto flex min-h-screen max-w-6xl items-center px-4 py-10">
+      <div class="w-full">
+        <header class="mb-8 text-center">
+          <h1 class="text-balance text-2xl font-semibold tracking-tight sm:text-4xl">
+            UMT Scholarship &amp; CGPA Protector
+          </h1>
+          <p class="mx-auto mt-2 max-w-2xl text-pretty text-sm text-zinc-300 sm:text-base">
+            Enter your current standing, set expected grades for Spring 2026, and instantly see your projected Semester GPA and new overall CGPA.
+          </p>
+        </header>
+
+        <section class="grid gap-5 lg:grid-cols-3">
+          <!-- Card 1 -->
+          <div class="card rounded-2xl p-5 transition hover:-translate-y-0.5 hover:border-white/10">
+            <h2 class="text-lg font-semibold">Current Academic Standing</h2>
+            <p class="mt-1 text-sm text-zinc-300">These values represent everything completed before Spring 2026.</p>
+
+            <div class="mt-5 space-y-4">
+              <label class="block">
+                <span class="text-sm font-medium text-zinc-200">Current CGPA</span>
+                <input
+                  id="currentCgpa"
+                  type="number"
+                  step="0.01"
+                  value="3.67"
+                  min="0"
+                  max="4"
+                  class="soft-ring mt-2 w-full rounded-xl border border-white/10 bg-zinc-950/40 px-4 py-3 text-zinc-100 placeholder:text-zinc-500"
+                />
+              </label>
+
+              <label class="block">
+                <span class="text-sm font-medium text-zinc-200">Total Credit Hours Completed</span>
+                <input
+                  id="completedCredits"
+                  type="number"
+                  value="45"
+                  min="0"
+                  step="1"
+                  class="soft-ring mt-2 w-full rounded-xl border border-white/10 bg-zinc-950/40 px-4 py-3 text-zinc-100 placeholder:text-zinc-500"
+                />
+              </label>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card rounded-2xl p-5 transition hover:-translate-y-0.5 hover:border-white/10 lg:col-span-2">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 class="text-lg font-semibold">Spring 2026 Semester Courses</h2>
+                <p class="mt-1 text-sm text-zinc-300">
+                  Adjust credit hours if needed and choose an expected grade for each course.
+                </p>
+              </div>
+              <div class="text-xs text-zinc-400">
+                Grade scale: A=4.0, A-=3.67, B+=3.33, B=3.0, B-=2.67, C+=2.33, C=2.0, F=0.0
+              </div>
+            </div>
+
+            <div class="mt-5 overflow-hidden rounded-xl border border-white/10">
+              <div class="grid grid-cols-12 bg-white/5 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-zinc-300">
+                <div class="col-span-6 sm:col-span-7">Course</div>
+                <div class="col-span-3 sm:col-span-2">Credit Hours</div>
+                <div class="col-span-3">Expected Grade</div>
+              </div>
+
+              <div id="courses" class="divide-y divide-white/10">
+                <!-- Rows are intentionally written as HTML (not generated) to match the exact course list requested -->
+                <div class="course-row grid grid-cols-12 items-center gap-3 px-4 py-3" data-course="Database Systems (Theory + Lab)">
+                  <div class="col-span-12 text-sm font-medium text-zinc-100 sm:col-span-7">Database Systems (Theory + Lab)</div>
+                  <div class="col-span-6 sm:col-span-2">
+                    <input
+                      class="course-credits soft-ring w-full rounded-lg border border-white/10 bg-zinc-950/40 px-3 py-2 text-sm"
+                      type="number"
+                      step="1"
+                      min="0"
+                      value="4"
+                      aria-label="Database Systems credit hours"
+                    />
+                  </div>
+                  <div class="col-span-6 sm:col-span-3">
+                    <select class="course-grade soft-ring w-full rounded-lg border border-white/10 bg-zinc-950/40 px-3 py-2 text-sm" aria-label="Database Systems expected grade">
+                      <option value="4.0" selected>A (4.0)</option>
+                      <option value="3.67">A- (3.8)</option>
+                      <option value="3.33">B+ (3.33)</option>
+                      <option value="3.0">B (3.0)</option>
+                      <option value="2.67">B- (2.67)</option>
+                      <option value="2.33">C+ (2.33)</option>
+                      <option value="2.0">C (2.0)</option>
+                      <option value="0.0">F (0.0)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="course-row grid grid-cols-12 items-center gap-3 px-4 py-3" data-course="Computer Networks (Theory + Lab)">
+                  <div class="col-span-12 text-sm font-medium text-zinc-100 sm:col-span-7">Computer Networks (Theory + Lab)</div>
+                  <div class="col-span-6 sm:col-span-2">
+                    <input class="course-credits soft-ring w-full rounded-lg border border-white/10 bg-zinc-950/40 px-3 py-2 text-sm" type="number" step="1" min="0" value="4" aria-label="Computer Networks credit hours" />
+                  </div>
+                  <div class="col-span-6 sm:col-span-3">
+                    <select class="course-grade soft-ring w-full rounded-lg border border-white/10 bg-zinc-950/40 px-3 py-2 text-sm" aria-label="Computer Networks expected grade">
+                      <option value="4.0" selected>A (4.0)</option>
+                      <option value="3.8">A- (3.67)</option>
+                      <option value="3.33">B+ (3.33)</option>
+                      <option value="3.0">B (3.0)</option>
+                      <option value="2.67">B- (2.67)</option>
+                      <option value="2.33">C+ (2.33)</option>
+                      <option value="2.0">C (2.0)</option>
+                      <option value="0.0">F (0.0)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="course-row grid grid-cols-12 items-center gap-3 px-4 py-3" data-course="Theory of Automata">
+                  <div class="col-span-12 text-sm font-medium text-zinc-100 sm:col-span-7">Theory of Automata</div>
+                  <div class="col-span-6 sm:col-span-2">
+                    <input class="course-credits soft-ring w-full rounded-lg border border-white/10 bg-zinc-950/40 px-3 py-2 text-sm" type="number" step="1" min="0" value="3" aria-label="Theory of Automata credit hours" />
+                  </div>
+                  <div class="col-span-6 sm:col-span-3">
+                    <select class="course-grade soft-ring w-full rounded-lg border border-white/10 bg-zinc-950/40 px-3 py-2 text-sm" aria-label="Theory of Automata expected grade">
+                      <option value="4.0" selected>A (4.0)</option>
+                      <option value="3.67">A- (3.67)</option>
+                      <option value="3.33">B+ (3.33)</option>
+                      <option value="3.0">B (3.0)</option>
+                      <option value="2.67">B- (2.67)</option>
+                      <option value="2.33">C+ (2.33)</option>
+                      <option value="2.0">C (2.0)</option>
+                      <option value="0.0">F (0.0)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="course-row grid grid-cols-12 items-center gap-3 px-4 py-3" data-course="Computer Architecture">
+                  <div class="col-span-12 text-sm font-medium text-zinc-100 sm:col-span-7">Computer Architecture</div>
+                  <div class="col-span-6 sm:col-span-2">
+                    <input class="course-credits soft-ring w-full rounded-lg border border-white/10 bg-zinc-950/40 px-3 py-2 text-sm" type="number" step="1" min="0" value="3" aria-label="Computer Architecture credit hours" />
+                  </div>
+                  <div class="col-span-6 sm:col-span-3">
+                    <select class="course-grade soft-ring w-full rounded-lg border border-white/10 bg-zinc-950/40 px-3 py-2 text-sm" aria-label="Computer Architecture expected grade">
+                      <option value="4.0" selected>A (4.0)</option>
+                      <option value="3.67">A- (3.67)</option>
+                      <option value="3.33">B+ (3.33)</option>
+                      <option value="3.0">B (3.0)</option>
+                      <option value="2.67">B- (2.67)</option>
+                      <option value="2.33">C+ (2.33)</option>
+                      <option value="2.0">C (2.0)</option>
+                      <option value="0.0">F (0.0)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="course-row grid grid-cols-12 items-center gap-3 px-4 py-3" data-course="Professional Practices">
+                  <div class="col-span-12 text-sm font-medium text-zinc-100 sm:col-span-7">Professional Practices</div>
+                  <div class="col-span-6 sm:col-span-2">
+                    <input class="course-credits soft-ring w-full rounded-lg border border-white/10 bg-zinc-950/40 px-3 py-2 text-sm" type="number" step="1" min="0" value="3" aria-label="Professional Practices credit hours" />
+                  </div>
+                  <div class="col-span-6 sm:col-span-3">
+                    <select class="course-grade soft-ring w-full rounded-lg border border-white/10 bg-zinc-950/40 px-3 py-2 text-sm" aria-label="Professional Practices expected grade">
+                      <option value="4.0" selected>A (4.0)</option>
+                      <option value="3.67">A- (3.67)</option>
+                      <option value="3.33">B+ (3.33)</option>
+                      <option value="3.0">B (3.0)</option>
+                      <option value="2.67">B- (2.67)</option>
+                      <option value="2.33">C+ (2.33)</option>
+                      <option value="2.0">C (2.0)</option>
+                      <option value="0.0">F (0.0)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="course-row grid grid-cols-12 items-center gap-3 px-4 py-3" data-course="Understanding Society">
+                  <div class="col-span-12 text-sm font-medium text-zinc-100 sm:col-span-7">Understanding Society</div>
+                  <div class="col-span-6 sm:col-span-2">
+                    <input class="course-credits soft-ring w-full rounded-lg border border-white/10 bg-zinc-950/40 px-3 py-2 text-sm" type="number" step="1" min="0" value="3" aria-label="Understanding Society credit hours" />
+                  </div>
+                  <div class="col-span-6 sm:col-span-3">
+                    <select class="course-grade soft-ring w-full rounded-lg border border-white/10 bg-zinc-950/40 px-3 py-2 text-sm" aria-label="Understanding Society expected grade">
+                      <option value="4.0" selected>A (4.0)</option>
+                      <option value="3.67">A- (3.67)</option>
+                      <option value="3.33">B+ (3.33)</option>
+                      <option value="3.0">B (3.0)</option>
+                      <option value="2.67">B- (2.67)</option>
+                      <option value="2.33">C+ (2.33)</option>
+                      <option value="2.0">C (2.0)</option>
+                      <option value="0.0">F (0.0)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card rounded-2xl p-5 transition hover:-translate-y-0.5 hover:border-white/10 lg:col-span-3">
+            <h2 class="text-lg font-semibold">Real-Time Results</h2>
+            <p class="mt-1 text-sm text-zinc-300">Updates automatically whenever you change any input.</p>
+
+            <div class="mt-5 grid gap-4 sm:grid-cols-3 sm:items-stretch">
+              <div class="rounded-2xl border border-white/10 bg-zinc-950/30 p-4">
+                <div class="text-xs font-semibold uppercase tracking-wide text-zinc-400">Projected Semester GPA</div>
+                <div id="semesterGpa" class="mt-2 text-3xl font-semibold tabular-nums">0.00</div>
+              </div>
+
+              <div class="rounded-2xl border border-white/10 bg-zinc-950/30 p-4 sm:col-span-2">
+                <div class="text-xs font-semibold uppercase tracking-wide text-zinc-400">New Overall CGPA</div>
+                <div id="newCgpa" class="mt-2 text-4xl font-extrabold tabular-nums sm:text-5xl">0.00</div>
+                <div id="statusBanner" class="mt-4 rounded-xl px-4 py-3 text-sm font-semibold">
+                  Status: —
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 text-xs text-zinc-400">
+              Tip: If a course is not counted, set its credit hours to 0.
+            </div>
+          </div>
+        </section>
+
+        <footer class="mt-8 text-center text-xs text-zinc-500">
+          Built with HTML + Tailwind CDN + Vanilla JS (single-file).
+        </footer>
+      </div>
+    </main>
+
+    <script>
+      /**
+       * UMT Target CGPA Calculator
+       *
+       * The core idea of CGPA math is "quality points":
+       * - Every course produces: (creditHours × gradePoints)
+       * - GPA/CGPA is always: (totalQualityPoints ÷ totalCreditHours)
+       *
+       * This page has two parts of your academic record:
+       * 1) Past (already completed) credits: you only know overall CGPA + completed credits
+       * 2) Current semester courses: you estimate grades to project your next CGPA
+       */
+
+      // --- Helpers ---
+      const round2 = (num) => {
+        // Using Number.EPSILON helps avoid some floating point edge cases like 1.005 -> 1.00
+        return Math.round((num + Number.EPSILON) * 100) / 100;
+      };
+
+      const toNumber = (value, fallback = 0) => {
+        const n = Number(value);
+        return Number.isFinite(n) ? n : fallback;
+      };
+
+      // --- DOM references ---
+      const currentCgpaEl = document.getElementById("currentCgpa");
+      const completedCreditsEl = document.getElementById("completedCredits");
+      const courseRows = Array.from(document.querySelectorAll(".course-row"));
+
+      const semesterGpaEl = document.getElementById("semesterGpa");
+      const newCgpaEl = document.getElementById("newCgpa");
+      const statusBannerEl = document.getElementById("statusBanner");
+
+      /**
+       * Runs the exact math requested, every time inputs change.
+       *
+       * Step A (Past Data):
+       * Past Quality Points = (Current CGPA × Total Credit Hours Completed)
+       *
+       * Step B (Current Semester):
+       * For each course:
+       *   Course Quality Points = (Course Credit Hours × Selected Grade Points)
+       * Sum all courses → Current Semester Quality Points
+       * Sum credits     → Current Semester Credit Hours
+       *
+       * Step C (Semester GPA):
+       * Semester GPA = (Current Semester Quality Points ÷ Current Semester Credit Hours)
+       *
+       * Step D (New CGPA):
+       * New CGPA = (Past Quality Points + Current Semester Quality Points)
+       *           ÷ (Past Credits + Current Semester Credits)
+       */
+      function recalculate() {
+        // ----- Step A: Past data -----
+        const currentCgpa = toNumber(currentCgpaEl.value, 0);
+        const completedCredits = toNumber(completedCreditsEl.value, 0);
+
+        // "Quality points" are the numerator behind CGPA:
+        // Example: CGPA 3.5 over 40 credits means 140 quality points so far.
+        const pastQualityPoints = currentCgpa * completedCredits;
+
+        // ----- Step B: Current semester totals -----
+        let semesterQualityPoints = 0;
+        let semesterCredits = 0;
+
+        for (const row of courseRows) {
+          const creditsEl = row.querySelector(".course-credits");
+          const gradeEl = row.querySelector(".course-grade");
+
+          const courseCredits = toNumber(creditsEl.value, 0);
+          const gradePoints = toNumber(gradeEl.value, 0);
+
+          // Course quality points = credits * grade points
+          const courseQualityPoints = courseCredits * gradePoints;
+
+          semesterQualityPoints += courseQualityPoints;
+          semesterCredits += courseCredits;
+        }
+
+        // ----- Step C: Semester GPA -----
+        // If semesterCredits is 0, we avoid dividing by 0.
+        const semesterGpa = semesterCredits > 0 ? semesterQualityPoints / semesterCredits : 0;
+
+        // ----- Step D: New CGPA -----
+        const totalCreditsAfter = completedCredits + semesterCredits;
+        const newCgpa =
+          totalCreditsAfter > 0 ? (pastQualityPoints + semesterQualityPoints) / totalCreditsAfter : 0;
+
+        // ----- Display (rounded to 2 decimals) -----
+        const semesterGpaRounded = round2(semesterGpa).toFixed(2);
+        const newCgpaRoundedNum = round2(newCgpa);
+        const newCgpaRounded = newCgpaRoundedNum.toFixed(2);
+
+        semesterGpaEl.textContent = semesterGpaRounded;
+        newCgpaEl.textContent = newCgpaRounded;
+
+        // ----- Scholarship status banner -----
+        // Rule: >= 3.50 is safe, otherwise risk.
+        const isSafe = newCgpaRoundedNum >= 3.5;
+        if (isSafe) {
+          statusBannerEl.textContent = "Status: 100% Scholarship Safe!";
+          statusBannerEl.className =
+            "mt-4 rounded-xl px-4 py-3 text-sm font-semibold bg-emerald-500/15 text-emerald-200 border border-emerald-400/30";
+        } else {
+          statusBannerEl.textContent = "Warning: Scholarship at Risk!";
+          statusBannerEl.className =
+            "mt-4 rounded-xl px-4 py-3 text-sm font-semibold bg-rose-500/15 text-rose-200 border border-rose-400/30";
+        }
+      }
+
+      // Recalculate whenever ANY input/select changes.
+      const reactiveInputs = [
+        currentCgpaEl,
+        completedCreditsEl,
+        ...courseRows.flatMap((r) => [r.querySelector(".course-credits"), r.querySelector(".course-grade")]),
+      ];
+
+      for (const el of reactiveInputs) {
+        // "input" reacts while typing; "change" catches selects and some browser behaviors.
+        el.addEventListener("input", recalculate);
+        el.addEventListener("change", recalculate);
+      }
+
+      // Initial calculation on page load (so defaults show results immediately).
+      recalculate();
+    </script>
+  </body>
+</html>
